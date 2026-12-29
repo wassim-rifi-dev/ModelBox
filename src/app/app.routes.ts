@@ -8,17 +8,9 @@ export const routes: Routes = [
     },
     {
         path: 'catalogue',
-        loadComponent: () => {
-            import('./features/catalogue/page/catalogue')
+        loadComponent: () =>
+            import('./features/catalogue/pages/catalogue')
                 .then(m => m.Catalogue)
-        }
-    },
-    {
-        path: 'compare',
-        loadComponent: () => {
-            import('./features/compare/page/compare')
-                .then(m => m.Compare)
-        }
     },
     {
         path: '**',
