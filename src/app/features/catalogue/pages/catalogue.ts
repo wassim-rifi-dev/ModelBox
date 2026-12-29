@@ -14,14 +14,23 @@ export class Catalogue {
 
   models: Model[] = this.modelService.getModels();
 
+  providers = this.modelService.getModels().map(
+    m => m.provider
+  )
+
   searchQuery = signal<string>('');
+  selectedProvider = signal('All');
 
   filteredModels = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
+    const provider = this.selectedProvider();
 
-    return this.models.filter(model =>
-      model.name.toLowerCase().trim().includes(query) ||
-      model.provider.toLowerCase().trim().includes(query)
-    )
+    return this.models.filter(model => {
+      const matchesSearch = model.name.toLowerCase().includes(query) || model.provider.toLowerCase().includes(query);
+
+      const matchesProvider = provider === 'All' || model.provider === provider;
+
+      return matchesSearch && matchesProvider;
+    })
   })
 }

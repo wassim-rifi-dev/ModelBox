@@ -30,12 +30,17 @@
             (input)="searchQuery.set($any($event.target).value)"
         />
         
-        <select class="px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase cursor-pointer">
-            <option>Fournisseur: Tous</option>
+        <select 
+            [value]="selectedProvider()"
+            (change)="selectedProvider.set($any($event.target).value)"
+            class="px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase cursor-pointer"
+        >
 
-            <option>Fournisseur: OpenAI</option>
+            <option value="All">Fournisseur: Tous</option>
 
-            <option>Fournisseur: Anthropic</option>
+            @for (provider of providers; track $index) {
+                <option value="{{ provider }}">Fournisseur: {{ provider }}</option>
+            }
 
             <option>Fournisseur: Google</option>
 
