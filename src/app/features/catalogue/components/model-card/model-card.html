@@ -87,6 +87,7 @@
             [class.text-(--lime-ink)]="isSelected"
             [class.bg-(--btn-dark-bg)]="!isSelected"
             [class.text-(--btn-dark-ink)]="!isSelected"
+            [disabled]="comparisonFull"
         >
             {{ isSelected ? '✓ Sélectionné' : '+ Comparer' }}
         </button>

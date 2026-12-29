@@ -60,4 +60,8 @@ export class Catalogue {
       m => m.name === model.name
     );
   }
+
+  isComparisonFull(): boolean {
+    return this.selectedModels.length >= 3;
+  }
 }
