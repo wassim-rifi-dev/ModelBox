@@ -23,7 +23,12 @@
     </div>
 
     <div class="swiss-box p-3.5 mb-7 flex flex-col lg:flex-row lg:items-center gap-3">
-        <input type="text" placeholder="Rechercher un modèle ou fournisseur (ex: Claude, OpenAI)..." class="flex-1 px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-sm font-mono focus:outline-none focus:ring-2 focus:ring-(--cobalt)" />
+        <input 
+            type="text" 
+            placeholder="Rechercher un modèle ou fournisseur (ex: Claude, OpenAI)..." 
+            class="flex-1 px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-sm font-mono focus:outline-none focus:ring-2 focus:ring-(--cobalt)" 
+            (input)="searchQuery.set($any($event.target).value)"
+        />
         
         <select class="px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase cursor-pointer">
             <option>Fournisseur: Tous</option>
@@ -56,7 +61,7 @@
 
     <div class="flex flex-col">
 
-        @for (model of models; track model.name) {
+        @for (model of filteredModels(); track model.name) {
             <app-model-card [model]="model" />
         }
 
