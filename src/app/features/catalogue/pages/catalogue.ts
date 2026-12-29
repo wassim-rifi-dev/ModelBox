@@ -37,4 +37,8 @@ export class Catalogue {
       return matchesSearch && matchesProvider && matchesType;
     })
   })
+
+  addToComparison(model: Model): void {
+    console.log('Selected model:', model);
+  }
 }

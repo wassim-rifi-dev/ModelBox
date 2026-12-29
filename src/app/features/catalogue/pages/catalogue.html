@@ -96,7 +96,9 @@
     <div class="flex flex-col">
 
         @for (model of filteredModels(); track model.name) {
-            <app-model-card [model]="model" />
+            <app-model-card 
+                (modelSelected)="addToComparison($event)"
+                [model]="model" />
         } @empty {
             <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
                 <h3 class="text-xl font-bold mb-2">

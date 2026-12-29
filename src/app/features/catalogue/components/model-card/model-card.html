@@ -41,7 +41,10 @@
     </div>
 
     <div class="flex justify-end shrink-0">
-        <button type="button" class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--btn-dark-bg) text-(--btn-dark-ink)">
+        <button 
+            (click)="selectModel()"
+            type="button" 
+            class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--btn-dark-bg) text-(--btn-dark-ink)">
             + Comparer
         </button>
     </div>
