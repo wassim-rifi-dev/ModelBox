@@ -1,3 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --bg-paper: #F4F1EA;
+    --bg-card: #FFFDF9;
+    --bg-header: rgba(255, 253, 249, 0.95);
+    --ink: #18181B;
+    --ink-muted: #52525B;
+    --border-color: #18181B;
+    --shadow-color: #18181B;
+    --grid-line: rgba(24, 24, 27, 0.05);
+    --cobalt: #2563EB;
+    --lime: #A3E635;
+    --lime-ink: #18181B;
+    --btn-dark-bg: #18181B;
+    --btn-dark-ink: #FFFDF9;
+    --disabled-bg: #E4E4E7;
+    --disabled-ink: #71717A;
+    --error-bg: #FEF2F2;
+    --error-border: #B91C1C;
+    --error-ink: #991B1B;
+    --error-text: #7F1D1D;
+    --error-code-bg: #FEE2E2;
+    --error-code-border: #FCA5A5;
+    --error-btn-bg: #FFFFFF;
+    --status-text: #047857;
+    --danger-text: #B91C1C;
+}
+
+[data-theme="dark"] {
+    --bg-paper: #0F1115;
+    --bg-card: #181B22;
+    --bg-header: rgba(24, 27, 34, 0.95);
+    --ink: #F4F4F5;
+    --ink-muted: #A1A1AA;
+    --border-color: #3F4756;
+    --shadow-color: #000000;
+    --grid-line: rgba(228, 228, 231, 0.05);
+    --cobalt: #3B82F6;
+    --lime: #A3E635;
+    --lime-ink: #0F1115;
+    --btn-dark-bg: #F4F4F5;
+    --btn-dark-ink: #0F1115;
+    --disabled-bg: #27272A;
+    --disabled-ink: #71717A;
+    --error-bg: rgba(127, 29, 29, 0.25);
+    --error-border: #EF4444;
+    --error-ink: #FCA5A5;
+    --error-text: #FECACA;
+    --error-code-bg: rgba(185, 28, 28, 0.35);
+    --error-code-border: #EF4444;
+    --error-btn-bg: #181B22;
+    --status-text: #34D399;
+    --danger-text: #F87171;
+}
