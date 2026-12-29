@@ -1,11 +1,10 @@
-<header class="sticky top-0 z-50 bg-[var(--bg-header)] backdrop-blur-sm border-b-[1.5px] border-[var(--border-color)]">
+<header class="sticky top-0 z-50 bg-(--bg-header) backdrop-blur-sm border-b-[1.5px] border-(--border-color)">
     <div class="w-full px-10 h-16 flex items-center justify-between gap-4">
-        <!-- Left: Brand & Nav -->
         <div class="flex items-center gap-5 sm:gap-7">
             <button type="button" onclick="navigate('catalogue')"
-                class="flex items-center gap-2.5 text-[var(--ink)] font-display font-bold text-lg tracking-tight cursor-pointer">
+                class="flex items-center gap-2.5 text-(--ink) font-display font-bold text-lg tracking-tight cursor-pointer">
                 <span
-                    class="w-8 h-8 bg-[var(--cobalt)] text-white border-[1.5px] border-[var(--border-color)] flex items-center justify-center font-mono text-xs font-bold shadow-[2px_2px_0px_var(--shadow-color)]">
+                    class="w-8 h-8 bg-(--cobalt) text-white border-[1.5px] border-(--border-color) flex items-center justify-center font-mono text-xs font-bold shadow-[2px_2px_0px_var(--shadow-color)]">
                     MB
                 </span>
                 <span>ModelBox</span>
@@ -13,65 +12,36 @@
 
             <nav class="hidden sm:flex items-center gap-2">
                 <button id="nav-catalogue" type="button" onclick="navigate('catalogue')"
-                    class="px-3.5 py-1.5 text-sm font-medium border-[1.5px] border-[var(--border-color)] transition cursor-pointer">
+                    class="px-3.5 py-1.5 text-sm font-medium border-[1.5px] border-(--border-color) transition cursor-pointer">
                     Catalogue
                 </button>
                 <button id="nav-compare" type="button" onclick="navigate('compare')"
-                    class="px-3.5 py-1.5 text-sm font-medium border-[1.5px] border-[var(--border-color)] transition flex items-center gap-2 cursor-pointer">
+                    class="px-3.5 py-1.5 text-sm font-medium border-[1.5px] border-(--border-color) transition flex items-center gap-2 cursor-pointer">
                     <span>Comparateur</span>
                     <span id="nav-compare-badge"
-                        class="px-1.5 py-0.5 text-[11px] font-mono font-bold bg-[var(--lime)] text-[var(--lime-ink)] border border-[var(--border-color)]">
+                        class="px-1.5 py-0.5 text-[11px] font-mono font-bold bg-(--lime) text-(--lime-ink) border border-(--border-color)">
                         2/3
                     </span>
                 </button>
             </nav>
         </div>
 
-        <!-- Right: Theme Switcher, Simulated API Error Switch & 404 Route -->
         <div class="flex items-center gap-2 sm:gap-3">
-            <button id="toggle-theme-btn" type="button" onclick="toggleTheme()"
-                class="swiss-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-mono font-bold bg-[var(--bg-card)] text-[var(--ink)] cursor-pointer"
-                title="Basculer le thème Clair / Sombre" aria-label="Basculer le thème Clair / Sombre">
-                <span id="theme-toggle-icon" class="flex items-center" aria-hidden="true"></span>
-                <span id="theme-toggle-label">DARK</span>
-            </button>
+            <app-theme-toggle />
 
             <button id="toggle-error-btn" type="button" onclick="toggleApiError()" role="switch" aria-checked="false"
-                class="swiss-btn flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-semibold bg-[var(--bg-card)] text-[var(--ink)] cursor-pointer"
+                class="swiss-btn flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-semibold bg-(--bg-card) text-(--ink) cursor-pointer"
                 title="Simuler une panne de l'API json-server">
                 <span id="error-toggle-dot"
-                    class="w-2.5 h-2.5 bg-emerald-600 border border-[var(--border-color)]"></span>
+                    class="w-2.5 h-2.5 bg-emerald-600 border border-(--border-color)"></span>
                 <span id="error-toggle-label">API: OK</span>
             </button>
 
             <button type="button" onclick="navigate('404')"
-                class="swiss-btn hidden sm:inline-flex px-2.5 py-1.5 text-xs font-mono font-bold bg-[var(--bg-paper)] text-[var(--ink)] cursor-pointer"
+                class="swiss-btn hidden sm:inline-flex px-2.5 py-1.5 text-xs font-mono font-bold bg-(--bg-paper) text-(--ink) cursor-pointer"
                 title="Tester la route /404">
                 /404
             </button>
         </div>
-    </div>
-
-    <!-- Mobile Navigation Strip -->
-    <div
-        class="sm:hidden border-t-[1.5px] border-[var(--border-color)] px-10 py-2 flex items-center justify-between gap-2 bg-[var(--bg-paper)]">
-        <div class="flex items-center gap-2">
-            <button id="mobile-nav-catalogue" type="button" onclick="navigate('catalogue')"
-                class="px-3 py-1 text-xs font-semibold border border-[var(--border-color)] cursor-pointer">
-                Catalogue
-            </button>
-            <button id="mobile-nav-compare" type="button" onclick="navigate('compare')"
-                class="px-3 py-1 text-xs font-semibold border border-[var(--border-color)] flex items-center gap-1.5 cursor-pointer">
-                <span>Comparateur</span>
-                <span id="mobile-nav-compare-badge"
-                    class="px-1 py-0.5 text-[10px] font-mono font-bold bg-[var(--lime)] text-[var(--lime-ink)] border border-[var(--border-color)]">
-                    2/3
-                </span>
-            </button>
-        </div>
-        <button type="button" onclick="navigate('404')"
-            class="px-2 py-1 text-xs font-mono font-bold bg-[var(--bg-card)] text-[var(--ink)] border border-[var(--border-color)]">
-            /404
-        </button>
     </div>
 </header>
