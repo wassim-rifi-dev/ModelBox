@@ -49,4 +49,10 @@ export class Catalogue {
     this.selectedModels.update(models => [...models, model]);
     console.log(this.models);
   }
+
+  isSelected(model: Model): boolean {
+    return this.selectedModels().some(
+      m => m.name === model.name
+    );
+  }
 }
