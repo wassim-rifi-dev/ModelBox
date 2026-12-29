@@ -13,304 +13,106 @@
 
         <div class="flex items-center gap-3">
             <span class="swiss-box-sm px-3 py-1.5 text-xs font-mono font-bold">
-                6 MODÈLES
+                {{ filteredModels().length }} MODÈLES
             </span>
 
             <button type="button"class="swiss-btn cursor-pointer px-4 py-1.5 text-xs font-mono font-bold uppercase bg-(--cobalt) text-white">
-                Comparer(2/3)
+                Comparer({{ selectedModels().length }}/3)
             </button>
         </div>
     </div>
 
     <div class="swiss-box p-3.5 mb-7 flex flex-col lg:flex-row lg:items-center gap-3">
-        <input type="text" placeholder="Rechercher un modèle ou fournisseur (ex: Claude, OpenAI)..." class="flex-1 px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-sm font-mono focus:outline-none focus:ring-2 focus:ring-(--cobalt)" />
+        <input 
+            type="text" 
+            placeholder="Rechercher un modèle ou fournisseur (ex: Claude, OpenAI)..." 
+            class="flex-1 px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-sm font-mono focus:outline-none focus:ring-2 focus:ring-(--cobalt)" 
+            (input)="searchQuery.set($any($event.target).value)"
+        />
         
-        <select class="px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase cursor-pointer">
-            <option>Fournisseur: Tous</option>
+        <select 
+            [value]="selectedProvider()"
+            (change)="selectedProvider.set($any($event.target).value)"
+            class="px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase cursor-pointer"
+        >
 
-            <option>Fournisseur: OpenAI</option>
+            <option value="All">Fournisseur: Tous</option>
 
-            <option>Fournisseur: Anthropic</option>
+            @for (provider of providers; track $index) {
+                <option value="{{ provider }}">Fournisseur: {{ provider }}</option>
+            }
 
-            <option>Fournisseur: Google</option>
-
-            <option>Fournisseur: Mistral AI</option>
-
-            <option>Fournisseur: Meta</option>
-
-            <option>Fournisseur: Cohere</option>
         </select>
 
         <div class="flex flex-wrap items-center gap-1.5">
 
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-[#18181B] text-[#A3E635]">Tous</button>
-            
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">Multimodal</button>
-            
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">Texte</button>
-            
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">Code</button>
+            <button
+                (click)="typeSearch.set('All')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'All'"
+                [class.text-[#A3E635]]="typeSearch() === 'All'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+                [class.bg-(--bg-card)]="typeSearch() !== 'All'"
+            >
+                Tous    
+            </button>
+
+            <button
+                (click)="typeSearch.set('Multimodal')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Multimodal'"
+                [class.text-[#A3E635]]="typeSearch() === 'Multimodal'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Multimodal'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Multimodal
+            </button>
+
+            <button
+                (click)="typeSearch.set('Texte')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Texte'"
+                [class.text-[#A3E635]]="typeSearch() === 'Texte'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Texte'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Texte
+            </button>
+
+            <button
+                (click)="typeSearch.set('Code')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Code'"
+                [class.text-[#A3E635]]="typeSearch() === 'Code'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Code'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Code
+            </button>
         
         </div>
     </div>
 
     <div class="flex flex-col">
 
-        <article class="swiss-box swiss-card-hover relative cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20 hover:border-(--cobalt)">
-            <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
-                <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <span class="font-mono text-[11px] font-bold text-(--ink-muted)">#01</span>
-                    <span class="w-2.5 h-2.5 bg-emerald-500 border border-(--border-color)"></span>
-                </div>
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">GPT-4o</h2>
-                        <span
-                            class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color)">OpenAI</span>
-                    </div>
-                    <p class="text-xs text-(--ink-muted) mt-0.5 truncate">Multimodal · Vision &amp; Audio</p>
-                </div>
-            </div>
-            <div
-                class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Contexte</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">128K tokens</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Entrée /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$5.00</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Sortie /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$15.00</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">MMLU</div>
-                    <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">88.7%</div>
-                </div>
-            </div>
-            <div class="flex justify-end shrink-0">
-                <button type="button"
-                    class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--btn-dark-bg) text-(--btn-dark-ink)">+
-                    Comparer</button>
-            </div>
-        </article>
+        @for (model of filteredModels(); track model.name) {
+            <app-model-card 
+                (modelSelected)="toggleComparison($event)"
+                [model]="model"
+                [isSelected]="isSelected(model)"
+                [comparisonFull]="isComparisonFull()"
+            />
+        } @empty {
+            <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+                <h3 class="text-xl font-bold mb-2">
+                    No models found
+                </h3>
 
-        <article
-            class="swiss-box swiss-card-hover relative z-10 ring-2 ring-(--cobalt) border-(--cobalt) cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20">
-            <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
-                <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <span class="font-mono text-[11px] font-bold text-(--ink-muted)">#02</span>
-                    <span class="w-2.5 h-2.5 bg-emerald-500 border border-(--border-color)"></span>
-                </div>
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">Claude 3.5
-                            Sonnet</h2>
-                        <span
-                            class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color)">Anthropic</span>
-                    </div>
-                    <p class="text-xs text-(--ink-muted) mt-0.5 truncate">Texte · Raisonnement &amp; Code</p>
-                </div>
+                <p class="text-sm text-gray-500">
+                    Try searching with another name or provider.
+                </p>
             </div>
-            <div
-                class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Contexte</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">200K tokens</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Entrée /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$3.00</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Sortie /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$15.00</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">MMLU</div>
-                    <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">88.7%</div>
-                </div>
-            </div>
-            <div class="flex justify-end shrink-0">
-                <button type="button"
-                    class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--lime) text-(--lime-ink)">✓
-                    Sélectionné</button>
-            </div>
-        </article>
-
-        <article
-            class="swiss-box swiss-card-hover relative z-10 ring-2 ring-(--cobalt) border-(--cobalt) cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20">
-            <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
-                <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <span class="font-mono text-[11px] font-bold text-(--ink-muted)">#03</span>
-                    <span class="w-2.5 h-2.5 bg-emerald-500 border border-(--border-color)"></span>
-                </div>
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">Gemini 1.5 Pro
-                        </h2>
-                        <span
-                            class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color)">Google</span>
-                    </div>
-                    <p class="text-xs text-(--ink-muted) mt-0.5 truncate">Multimodal · Long Contexte</p>
-                </div>
-            </div>
-            <div
-                class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Contexte</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">2M tokens</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Entrée /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$3.50</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Sortie /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$10.50</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">MMLU</div>
-                    <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">85.9%</div>
-                </div>
-            </div>
-            <div class="flex justify-end shrink-0">
-                <button type="button"
-                    class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--lime) text-(--lime-ink)">✓
-                    Sélectionné</button>
-            </div>
-        </article>
-
-        <article
-            class="swiss-box swiss-card-hover relative cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20 hover:border-(--cobalt)">
-            <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
-                <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <span class="font-mono text-[11px] font-bold text-(--ink-muted)">#04</span>
-                    <span class="w-2.5 h-2.5 bg-emerald-500 border border-(--border-color)"></span>
-                </div>
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">Mistral Large 2
-                        </h2>
-                        <span
-                            class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color)">Mistral
-                            AI</span>
-                    </div>
-                    <p class="text-xs text-(--ink-muted) mt-0.5 truncate">Texte · Code européen</p>
-                </div>
-            </div>
-            <div
-                class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Contexte</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">128K tokens</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Entrée /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$3.00</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Sortie /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$9.00</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">MMLU</div>
-                    <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">84.0%</div>
-                </div>
-            </div>
-            <div class="flex justify-end shrink-0">
-                <button type="button"
-                    class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--btn-dark-bg) text-(--btn-dark-ink)">+
-                    Comparer</button>
-            </div>
-        </article>
-
-        <article
-            class="swiss-box swiss-card-hover relative cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20 hover:border-(--cobalt)">
-            <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
-                <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <span class="font-mono text-[11px] font-bold text-(--ink-muted)">#05</span>
-                    <span class="w-2.5 h-2.5 bg-emerald-500 border border-(--border-color)"></span>
-                </div>
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">Llama 3.1 405B
-                        </h2>
-                        <span
-                            class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color)">Meta</span>
-                    </div>
-                    <p class="text-xs text-(--ink-muted) mt-0.5 truncate">Open Weights · Polyvalent</p>
-                </div>
-            </div>
-            <div
-                class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Contexte</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">128K tokens</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Entrée /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$5.33</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Sortie /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$5.33</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">MMLU</div>
-                    <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">87.3%</div>
-                </div>
-            </div>
-            <div class="flex justify-end shrink-0">
-                <button type="button"
-                    class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--btn-dark-bg) text-(--btn-dark-ink)">+
-                    Comparer</button>
-            </div>
-        </article>
-
-        <article
-            class="swiss-box swiss-card-hover relative cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20 hover:border-(--cobalt)">
-            <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
-                <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <span class="font-mono text-[11px] font-bold text-(--ink-muted)">#06</span>
-                    <span class="w-2.5 h-2.5 bg-emerald-500 border border-(--border-color)"></span>
-                </div>
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">Command R+</h2>
-                        <span
-                            class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color)">Cohere</span>
-                    </div>
-                    <p class="text-xs text-(--ink-muted) mt-0.5 truncate">RAG · Entreprise</p>
-                </div>
-            </div>
-            <div
-                class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Contexte</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">128K tokens</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Entrée /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$2.50</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Sortie /1M</div>
-                    <div class="text-xs font-mono font-bold mt-0.5">$10.00</div>
-                </div>
-                <div class="px-3 py-2">
-                    <div class="text-[9px] font-mono uppercase text-(--ink-muted)">MMLU</div>
-                    <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">75.7%</div>
-                </div>
-            </div>
-            <div class="flex justify-end shrink-0">
-                <button type="button"
-                    class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--btn-dark-bg) text-(--btn-dark-ink)">+
-                    Comparer</button>
-            </div>
-        </article>
+        }
 
     </div>
 </section>
