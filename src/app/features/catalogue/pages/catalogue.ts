@@ -13,6 +13,7 @@ export class Catalogue {
   private modelService = inject(ModelService);
 
   models: Model[] = this.modelService.getModels();
+  selectedModels = signal<Model[]>([]);
 
   providers = this.modelService.getModels().map(
     m => m.provider
@@ -39,6 +40,13 @@ export class Catalogue {
   })
 
   addToComparison(model: Model): void {
-    console.log('Selected model:', model);
+    const current = this.selectedModels();
+
+    if (current.some(m => m.name === model.name) || current.length >= 3) {
+      return;
+    }
+
+    this.selectedModels.update(models => [...models, model]);
+    console.log(this.models);
   }
 }
