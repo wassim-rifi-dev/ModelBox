@@ -20,17 +20,21 @@ export class Catalogue {
 
   searchQuery = signal<string>('');
   selectedProvider = signal('All');
+  typeSearch = signal('All');
 
   filteredModels = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
     const provider = this.selectedProvider();
+    const type = this.typeSearch();
 
     return this.models.filter(model => {
       const matchesSearch = model.name.toLowerCase().includes(query) || model.provider.toLowerCase().includes(query);
 
       const matchesProvider = provider === 'All' || model.provider === provider;
 
-      return matchesSearch && matchesProvider;
+      const matchesType = type == 'All' || model.type === type;
+
+      return matchesSearch && matchesProvider && matchesType;
     })
   })
 }

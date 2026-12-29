@@ -42,24 +42,37 @@
                 <option value="{{ provider }}">Fournisseur: {{ provider }}</option>
             }
 
-            <option>Fournisseur: Google</option>
-
-            <option>Fournisseur: Mistral AI</option>
-
-            <option>Fournisseur: Meta</option>
-
-            <option>Fournisseur: Cohere</option>
         </select>
 
         <div class="flex flex-wrap items-center gap-1.5">
 
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-[#18181B] text-[#A3E635]">Tous</button>
+            <button 
+                (click)="typeSearch.set('All')"
+                type="button" 
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-[#18181B] text-[#A3E635]">
+                    Tous
+            </button>
             
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">Multimodal</button>
+            <button 
+                (click)="typeSearch.set('Multimodal')"
+                type="button" 
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">
+                    Multimodal
+            </button>
             
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">Texte</button>
+            <button 
+                (click)="typeSearch.set('Texte')"
+                type="button" 
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">
+                    Texte
+            </button>
             
-            <button type="button" class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">Code</button>
+            <button 
+                (click)="typeSearch.set('Code')"
+                type="button" 
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">
+                    Code
+            </button>
         
         </div>
     </div>
