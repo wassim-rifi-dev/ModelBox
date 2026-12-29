@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ModelCard } from '../components/model-card/model-card';
+import { Model } from '../../../core/models/model.interface';
 
 @Component({
   imports: [ModelCard],
@@ -8,16 +9,19 @@ import { ModelCard } from '../components/model-card/model-card';
   templateUrl: './catalogue.html',
 })
 export class Catalogue {
-  models = [
+  models: Model[] = [
     {
-      name: 'GPT-4o',
-      provider: 'OpenAI',
-      description: 'A powerful multimodal model.'
-    },
-    {
-      name: 'Claude 3.5 Sonnet',
+      id: '1',
+      name: 'Claude Opus 5.6',
       provider: 'Anthropic',
-      description: 'A model focused on reasoning and coding.'
+      type: 'Multimodal',
+      contextWindow: 1000000,
+      inputPrice: 4,
+      outputPrice: 20,
+      releasedAt: '2026-12-21',
+      status: 'available',
+      openWeights: false,
+      description: "Modèle haut de gamme d'Anthropic, conçu pour le code et les tâches d'agent de longue durée."
     }
   ];
 }

@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { Model } from '../../../../core/models/model.interface';
 
 @Component({
   imports: [],
@@ -7,5 +8,5 @@ import { Component, Input } from '@angular/core';
   templateUrl: './model-card.html',
 })
 export class ModelCard {
-  @Input() model: any;
+  @Input({required: true}) model!: Model;
 }
