@@ -9,7 +9,7 @@ export const routes: Routes = [
     {
         path: 'catalogue',
         loadComponent: () =>
-            import('./features/catalogue/catalogue')
+            import('./features/catalogue/pages/catalogue')
                 .then(m => m.Catalogue)
     },
     {
