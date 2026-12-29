@@ -46,32 +46,48 @@
 
         <div class="flex flex-wrap items-center gap-1.5">
 
-            <button 
+            <button
                 (click)="typeSearch.set('All')"
-                type="button" 
-                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-[#18181B] text-[#A3E635]">
-                    Tous
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'All'"
+                [class.text-[#A3E635]]="typeSearch() === 'All'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+                [class.bg-(--bg-card)]="typeSearch() !== 'All'"
+            >
+                Tous    
             </button>
-            
-            <button 
+
+            <button
                 (click)="typeSearch.set('Multimodal')"
-                type="button" 
-                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">
-                    Multimodal
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Multimodal'"
+                [class.text-[#A3E635]]="typeSearch() === 'Multimodal'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Multimodal'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Multimodal
             </button>
-            
-            <button 
+
+            <button
                 (click)="typeSearch.set('Texte')"
-                type="button" 
-                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">
-                    Texte
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Texte'"
+                [class.text-[#A3E635]]="typeSearch() === 'Texte'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Texte'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Texte
             </button>
-            
-            <button 
+
+            <button
                 (click)="typeSearch.set('Code')"
-                type="button" 
-                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color) bg-(--bg-card)">
-                    Code
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Code'"
+                [class.text-[#A3E635]]="typeSearch() === 'Code'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Code'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Code
             </button>
         
         </div>
