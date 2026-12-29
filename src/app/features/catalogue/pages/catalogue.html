@@ -63,6 +63,16 @@
 
         @for (model of filteredModels(); track model.name) {
             <app-model-card [model]="model" />
+        } @empty {
+            <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+                <h3 class="text-xl font-bold mb-2">
+                    No models found
+                </h3>
+
+                <p class="text-sm text-gray-500">
+                    Try searching with another name or provider.
+                </p>
+            </div>
         }
 
         <!-- <article class="swiss-box swiss-card-hover relative cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20 hover:border-(--cobalt)">
