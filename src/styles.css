@@ -55,3 +55,11 @@
     --status-text: #34D399;
     --danger-text: #F87171;
 }
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-display {
+    font-family: 'Space Grotesk', sans-serif;
+}
