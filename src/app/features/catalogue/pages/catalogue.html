@@ -56,7 +56,11 @@
 
     <div class="flex flex-col">
 
-        <article class="swiss-box swiss-card-hover relative cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20 hover:border-(--cobalt)">
+        @for (model of models; track model.name) {
+            <app-model-card [model]="model" />
+        }
+
+        <!-- <article class="swiss-box swiss-card-hover relative cursor-pointer px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:z-20 hover:border-(--cobalt)">
             <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
                 <div class="flex flex-col items-center gap-1.5 shrink-0">
                     <span class="font-mono text-[11px] font-bold text-(--ink-muted)">#01</span>
@@ -310,7 +314,7 @@
                     class="swiss-btn cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase whitespace-nowrap bg-(--btn-dark-bg) text-(--btn-dark-ink)">+
                     Comparer</button>
             </div>
-        </article>
+        </article> -->
 
     </div>
 </section>

@@ -7,14 +7,14 @@
 
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-                <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">GPT-4o</h2>
+                <h2 class="font-display text-base sm:text-lg font-bold tracking-tight truncate">{{ model.name }}</h2>
 
                 <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color)">
-                    OpenAI
+                    {{ model.provider }}
                 </span>
             </div>
 
-            <p class="text-xs text-(--ink-muted) mt-0.5 truncate">Multimodal · Vision &amp; Audio</p>
+            <p class="text-xs text-(--ink-muted) mt-0.5 truncate">{{ model.description }}</p>
         </div>
     </div>
 
