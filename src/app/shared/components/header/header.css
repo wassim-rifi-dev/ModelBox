@@ -1,0 +1,17 @@
+@layer components {
+    .swiss-btn {
+        border: 1.5px solid var(--border-color);
+        box-shadow: 2px 2px 0 var(--shadow-color);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .swiss-btn:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 var(--shadow-color);
+    }
+
+    .swiss-btn:active {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+}
