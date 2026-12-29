@@ -21,22 +21,22 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
         <div class="px-3 py-2">
             <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Contexte</div>
-            <div class="text-xs font-mono font-bold mt-0.5">128K tokens</div>
+            <div class="text-xs font-mono font-bold mt-0.5">{{ model.contextWindow }}K tokens</div>
         </div>
 
         <div class="px-3 py-2">
             <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Entrée /1M</div>
-            <div class="text-xs font-mono font-bold mt-0.5">$5.00</div>
+            <div class="text-xs font-mono font-bold mt-0.5">${{ model.inputPrice | number:'1.2-2' }}</div>
         </div>
 
         <div class="px-3 py-2">
             <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Sortie /1M</div>
-            <div class="text-xs font-mono font-bold mt-0.5">$15.00</div>
+            <div class="text-xs font-mono font-bold mt-0.5">${{ model.outputPrice | number:'1.2-2' }}</div>
         </div>
 
         <div class="px-3 py-2">
-            <div class="text-[9px] font-mono uppercase text-(--ink-muted)">MMLU</div>
-            <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">88.7%</div>
+            <div class="text-[9px] font-mono uppercase text-(--ink-muted)">Released At</div>
+            <div class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)">{{ model.releasedAt }}</div>
         </div>
     </div>
 
