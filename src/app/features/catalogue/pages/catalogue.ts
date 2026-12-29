@@ -39,15 +39,20 @@ export class Catalogue {
     })
   })
 
-  addToComparison(model: Model): void {
-    const current = this.selectedModels();
+  toggleComparison(model: Model): void {
+    this.selectedModels.update(models => {
+      const exists = models.some(m => m.name === model.name);
 
-    if (current.some(m => m.name === model.name) || current.length >= 3) {
-      return;
-    }
+      if (exists) {
+        return models.filter(m => m.name !== model.name);
+      }
 
-    this.selectedModels.update(models => [...models, model]);
-    console.log(this.models);
+      if (models.length >= 3) {
+        return models;
+      }
+
+      return [...models, model];
+    });
   }
 
   isSelected(model: Model): boolean {

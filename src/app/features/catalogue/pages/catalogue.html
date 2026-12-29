@@ -97,7 +97,7 @@
 
         @for (model of filteredModels(); track model.name) {
             <app-model-card 
-                (modelSelected)="addToComparison($event)"
+                (modelSelected)="toggleComparison($event)"
                 [model]="model"
                 [isSelected]="isSelected(model)"
             />

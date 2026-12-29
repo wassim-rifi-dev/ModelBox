@@ -6,7 +6,6 @@
     [class.border-(--cobalt)]="isSelected"
     [class.z-0]="!isSelected"
 >
-    <!-- Left: Index / Status + Name & Provider -->
     <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
         <div class="flex flex-col items-center gap-1.5 shrink-0">
             <span class="font-mono text-[11px] font-bold text-(--ink-muted)">
@@ -33,7 +32,6 @@
         </div>
     </div>
 
-    <!-- Middle: Model Specifications -->
     <div class="grid grid-cols-2 sm:grid-cols-4 border-[1.5px] border-(--border-color) bg-(--bg-paper) divide-y sm:divide-y-0 sm:divide-x divide-(--border-color) lg:flex-1">
 
         <div class="px-3 py-2">
@@ -72,7 +70,7 @@
             </div>
 
             <div
-                class="text-xs font-mono font-bold mt-0.5"
+                class="text-xs font-mono font-bold mt-0.5 text-(--cobalt)"
                 [class.text-(--cobalt)]="isSelected"
             >
                 {{ model.releasedAt }}
@@ -80,7 +78,6 @@
         </div>
     </div>
 
-    <!-- Right: Action Button -->
     <div class="flex justify-end shrink-0">
         <button
             (click)="selectModel()"
