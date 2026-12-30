@@ -38,7 +38,7 @@
 
             <option value="All">Fournisseur: Tous</option>
 
-            @for (provider of providers; track $index) {
+            @for (provider of providers(); track $index) {
                 <option value="{{ provider }}">Fournisseur: {{ provider }}</option>
             }
 
