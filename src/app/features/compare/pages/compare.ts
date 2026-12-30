@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ModelColumn } from '../components/model-column/model-column';
 import { DataService } from '../../../shared/data/data.service';
-import { Model } from '../../../core/models/model.interface';
 import { ModelColumnEmpty } from '../components/model-column-empty/model-column-empty';
 
 @Component({
@@ -13,5 +12,5 @@ import { ModelColumnEmpty } from '../components/model-column-empty/model-column-
 export class Compare {
   private dataService = inject(DataService);
 
-  selectedModels: Model[] = this.dataService.selectedModal();
+  selectedModels = this.dataService.selectedModal;
 }

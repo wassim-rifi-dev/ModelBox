@@ -6,7 +6,7 @@
             </div>
             <h1 class="font-display text-3xl sm:text-4xl font-bold text-(--ink)">Comparateur</h1>
             <p class="font-mono text-xs text-(--ink-muted) mt-1">
-                {{ selectedModels.length }} / 3 SÉLECTIONNÉS
+                {{ selectedModels().length }} / 3 SÉLECTIONNÉS
             </p>
         </div>
 
@@ -30,7 +30,7 @@
                 <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Statut de l'API</div>
             </div>
 
-            @for (model of dataService.selectedModal(); track model.id) {
+            @for (model of selectedModels(); track model.id) {
                 <app-model-column
                     class="flex-1 min-w-55"
                     [slot]="$index + 1"
@@ -38,7 +38,7 @@
                 />
             }
 
-            @for (slot of [1, 2, 3].slice(this.dataService.selectedModal().length); track slot) {
+            @for (slot of [1, 2, 3].slice(selectedModels().length); track slot) {
                 <app-model-column-empty class="flex-1 min-w-55" [slot]="slot" />
             }
         </div>
