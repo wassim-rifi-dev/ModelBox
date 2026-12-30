@@ -10,7 +10,11 @@
             </p>
         </div>
 
-        <button type="button" class="swiss-btn self-start sm:self-auto px-4 py-2 text-xs font-mono font-bold uppercase bg-(--bg-card) text-(--ink) cursor-pointer">
+        <button    
+            (click)="emptySelectedModel()"
+            type="button"   
+            class="swiss-btn self-start sm:self-auto px-4 py-2 text-xs font-mono font-bold uppercase bg-(--bg-card) text-(--ink) cursor-pointer"
+        >
             Tout vider
         </button>
     </div>

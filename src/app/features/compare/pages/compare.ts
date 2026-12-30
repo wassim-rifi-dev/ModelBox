@@ -17,4 +17,8 @@ export class Compare {
   bestContext = computed(() => Math.max(...this.selectedModels().map(m => m.contextWindow)));
   bestInput = computed(() => Math.min(...this.selectedModels().map(m => m.inputPrice)));
   bestOutput = computed(() => Math.min(...this.selectedModels().map(m => m.outputPrice)));
+
+  emptySelectedModel() {
+    this.dataService.selectedModal.set([]);
+  }
 }
