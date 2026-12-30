@@ -1,0 +1,119 @@
+<section class="w-full">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 pb-5 border-b-[1.5px] border-(--border-color)">
+        <div>
+            <div class="font-mono text-xs font-bold uppercase tracking-widest text-(--cobalt) mb-1">
+                Index // LLM Comparaison
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+                Catalogue des modèles
+            </h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <span class="swiss-box-sm px-3 py-1.5 text-xs font-mono font-bold">
+                {{ filteredModels().length }} MODÈLES
+            </span>
+
+            <button type="button"class="swiss-btn cursor-pointer px-4 py-1.5 text-xs font-mono font-bold uppercase bg-(--cobalt) text-white">
+                Comparer({{ selectedModels().length }}/3)
+            </button>
+        </div>
+    </div>
+
+    <div class="swiss-box p-3.5 mb-7 flex flex-col lg:flex-row lg:items-center gap-3">
+        <input 
+            type="text" 
+            placeholder="Rechercher un modèle ou fournisseur (ex: Claude, OpenAI)..." 
+            class="flex-1 px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-sm font-mono focus:outline-none focus:ring-2 focus:ring-(--cobalt)" 
+            (input)="searchQuery.set($any($event.target).value)"
+        />
+        
+        <select 
+            [value]="selectedProvider()"
+            (change)="selectedProvider.set($any($event.target).value)"
+            class="px-3.5 py-2 bg-(--bg-paper) border-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase cursor-pointer"
+        >
+
+            <option value="All">Fournisseur: Tous</option>
+
+            @for (provider of providers(); track $index) {
+                <option value="{{ provider }}">Fournisseur: {{ provider }}</option>
+            }
+
+        </select>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+
+            <button
+                (click)="typeSearch.set('All')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'All'"
+                [class.text-[#A3E635]]="typeSearch() === 'All'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+                [class.bg-(--bg-card)]="typeSearch() !== 'All'"
+            >
+                Tous    
+            </button>
+
+            <button
+                (click)="typeSearch.set('Multimodal')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Multimodal'"
+                [class.text-[#A3E635]]="typeSearch() === 'Multimodal'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Multimodal'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Multimodal
+            </button>
+
+            <button
+                (click)="typeSearch.set('Texte')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Texte'"
+                [class.text-[#A3E635]]="typeSearch() === 'Texte'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Texte'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Texte
+            </button>
+
+            <button
+                (click)="typeSearch.set('Code')"
+                type="button"
+                [class.bg-[#18181B]]="typeSearch() === 'Code'"
+                [class.text-[#A3E635]]="typeSearch() === 'Code'"
+                [class.bg-(--bg-card)]="typeSearch() !== 'Code'"
+                class="cursor-pointer px-3 py-1.5 text-xs font-mono font-bold uppercase border-[1.5px] border-(--border-color)"
+            >
+                Code
+            </button>
+        
+        </div>
+    </div>
+
+    <div class="flex flex-col">
+
+        @for (model of filteredModels(); track model.name) {
+            <app-model-card 
+                (modelSelected)="toggleComparison($event)"
+                [model]="model"
+                [isSelected]="isSelected(model)"
+                [comparisonFull]="isComparisonFull()"
+                [index]="$index + 1"
+            />
+        } @empty {
+            <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+                <h3 class="text-xl font-bold mb-2">
+                    No models found
+                </h3>
+
+                <p class="text-sm text-gray-500">
+                    Try searching with another name or provider.
+                </p>
+            </div>
+        }
+
+    </div>
+</section>

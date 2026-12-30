@@ -1,0 +1,53 @@
+<section class="view-transition w-full">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 pb-4 border-b-[1.5px] border-(--border-color)">
+        <div>
+            <div class="font-mono text-xs font-bold uppercase tracking-widest text-(--cobalt) mb-1">
+                Matrice // Côte à côte
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-(--ink)">Comparateur</h1>
+            <p class="font-mono text-xs text-(--ink-muted) mt-1">
+                {{ selectedModels().length }} / 3 SÉLECTIONNÉS
+            </p>
+        </div>
+
+        <button    
+            (click)="emptySelectedModel()"
+            type="button"   
+            class="swiss-btn self-start sm:self-auto px-4 py-2 text-xs font-mono font-bold uppercase bg-(--bg-card) text-(--ink) cursor-pointer"
+        >
+            Tout vider
+        </button>
+    </div>
+
+    <div class="swiss-box overflow-x-auto">
+        <div class="flex min-w-215">
+            <div class="w-50 shrink-0">
+                <div class="h-40 flex items-center px-5 text-xs font-mono font-bold uppercase bg-[#18181B] text-[#FFFDF9]">
+                    Critère
+                </div>
+                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Fournisseur</div>
+                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Type &amp; Capacités</div>
+                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Date de sortie</div>
+                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Fenêtre de contexte</div>
+                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Prix Entrée (/1M)</div>
+                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Prix Sortie (/1M)</div>
+                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Statut de l'API</div>
+            </div>
+
+            @for (model of selectedModels(); track model.id) {
+                <app-model-column
+                    class="flex-1 min-w-55"
+                    [slot]="$index + 1"
+                    [model]="model"
+                    [bestContext]="selectedModels().length > 1 && model.contextWindow === bestContext()"
+                    [bestInput]="selectedModels().length > 1 && model.inputPrice === bestInput()"
+                    [bestOutput]="selectedModels().length > 1 && model.outputPrice === bestOutput()"
+                />
+            }
+
+            @for (slot of [1, 2, 3].slice(selectedModels().length); track slot) {
+                <app-model-column-empty class="flex-1 min-w-55" [slot]="slot" />
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,27 @@
+import { Component, computed, inject, output } from '@angular/core';
+import { ThemeToggle } from '../../ui/theme-toggle/theme-toggle';
+import { ThemeService } from '../../../core/services/theme.service';
+import { DataService } from '../../data/data.service';
+
+export type HeaderRoute = 'catalogue' | 'compare' | '404';
+
+@Component({
+  imports: [ThemeToggle],
+  selector: 'app-header',
+  templateUrl: './header.html',
+  styleUrl: './header.css'
+})
+export class Header {
+  readonly themeService = inject(ThemeService);
+  private dataService = inject(DataService);
+
+  routeSelected = output<HeaderRoute>();
+
+  selectRoute(route: HeaderRoute): void {
+    this.routeSelected.emit(route);
+  }
+
+  selectedModelNum = computed(
+    () => this.dataService.selectedModal().length
+  );
+}

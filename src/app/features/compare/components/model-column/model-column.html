@@ -1,0 +1,30 @@
+<div class="model-column">
+    <div class="column-header">
+        <div class="header-top">
+            <div class="slot-info">
+                <span class="slot-number">SLOT {{ slot() }}</span>
+                <span class="provider-badge">{{ model().provider }}</span>
+            </div>
+            <button 
+                (click)="dataService.supprimeSelectedModal(model())"
+                type="button" 
+                class="remove-btn"
+            >
+                ✕ Retirer
+            </button>
+        </div>
+        <div class="model-name font-display">{{ model().name }}</div>
+        <div class="model-status">
+            <span class="status-dot"></span>
+            Actif
+        </div>
+    </div>
+
+    <div class="cell cell-provider">{{ model().provider }}</div>
+    <div class="cell cell-type">{{ model().type }}</div>
+    <div class="cell cell-date">{{ model().releasedAt }}</div>
+    <div class="cell cell-value" [class.cell-best-context]="bestContext()">{{ model().contextWindow }}</div>
+    <div class="cell cell-value" [class.cell-best-price]="bestInput()">{{ model().inputPrice }} /1M</div>
+    <div class="cell cell-value" [class.cell-best-price]="bestOutput()">{{ model().outputPrice }} /1M</div>
+    <div class="cell cell-status">Actif</div>
+</div>
