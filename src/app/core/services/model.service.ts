@@ -1,13 +1,17 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Model } from '../models/model.interface';
 
 @Injectable({
     providedIn: 'root'
 })
 export class ModelService {
-    models: Model[] = []
+    private apiUrl = 'http://localhost:3000/models';
 
-    getModels(): Model[] {
-        return this.models;
+    constructor(private http: HttpClient) {}
+
+    getModels(): Observable<Model[]> {
+        return this.http.get<Model[]>(this.apiUrl);
     }
 }
