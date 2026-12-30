@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, input, Input, Output } from '@angular/core';
 import { Model } from '../../../../core/models/model.interface';
 
 @Component({
@@ -14,6 +14,8 @@ export class ModelCard {
   @Input() comparisonFull = false;
 
   @Output() modelSelected = new EventEmitter<Model>();
+
+  index = input.required<number>();
 
   selectModel(): void {
     this.modelSelected.emit(this.model);
