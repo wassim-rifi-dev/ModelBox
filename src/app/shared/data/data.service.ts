@@ -6,4 +6,10 @@ import { Model } from '../../core/models/model.interface';
 })
 export class DataService {
     selectedModal = signal<Model[]>([])
+
+    supprimeSelectedModal(model: Model) {
+        this.selectedModal.update(
+            selectedModal => selectedModal.filter(m => m != model)
+        );
+    }
 }

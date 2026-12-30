@@ -1,4 +1,6 @@
-import { booleanAttribute, Component, input } from '@angular/core';
+import { booleanAttribute, Component, inject, input } from '@angular/core';
+import { DataService } from '../../../../shared/data/data.service';
+import { Model } from '../../../../core/models/model.interface';
 
 @Component({
   imports: [],
@@ -7,14 +9,11 @@ import { booleanAttribute, Component, input } from '@angular/core';
   templateUrl: './model-column.html',
 })
 export class ModelColumn {
+  private dataService = inject(DataService);
+
+  model = input.required<Model>()
+
   slot = input.required<number>();
-  provider = input.required<string>();
-  name = input.required<string>();
-  type = input.required<string>();
-  releaseDate = input.required<string>();
-  context = input.required<number>();
-  inputPrice = input.required<number>();
-  outputPrice = input.required<number>();
 
   bestContext = input(false, { transform: booleanAttribute });
   bestInput = input(false, { transform: booleanAttribute });

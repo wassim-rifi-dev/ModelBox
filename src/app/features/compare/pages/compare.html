@@ -34,13 +34,7 @@
                 <app-model-column
                     class="flex-1 min-w-55"
                     [slot]="$index + 1"
-                    [provider]="model.provider"
-                    [name]="model.name"
-                    [type]="model.type"
-                    [releaseDate]="model.releasedAt"
-                    [context]="model.contextWindow"
-                    [inputPrice]="model.inputPrice"
-                    [outputPrice]="model.outputPrice"
+                    [model]="model"
                 />
             }
 
