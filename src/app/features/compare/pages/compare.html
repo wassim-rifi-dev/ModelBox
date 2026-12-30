@@ -6,7 +6,7 @@
             </div>
             <h1 class="font-display text-3xl sm:text-4xl font-bold text-(--ink)">Comparateur</h1>
             <p class="font-mono text-xs text-(--ink-muted) mt-1">
-                2 / 3 SÉLECTIONNÉS
+                {{ selectedModels.length }} / 3 SÉLECTIONNÉS
             </p>
         </div>
 
@@ -27,61 +27,26 @@
                 <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Fenêtre de contexte</div>
                 <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Prix Entrée (/1M)</div>
                 <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Prix Sortie (/1M)</div>
-                <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Benchmark (MMLU)</div>
                 <div class="h-14 flex items-center px-5 border-t-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Statut de l'API</div>
             </div>
 
-            <app-model-column
-                class="flex-1 min-w-55"
-                slot="01"
-                provider="Anthropic"
-                name="Claude 3.5 Sonnet"
-                type="Texte · Raisonnement &amp; Code"
-                releaseDate="20 juin 2024"
-                context="200K tokens"
-                inputPrice="$3.00"
-                outputPrice="$15.00"
-                mmlu="88.7%"
-                bestInput
-            />
+            @for (model of selectedModels; track model.id) {
+                <app-model-column
+                    class="flex-1 min-w-55"
+                    [slot]="$index + 1"
+                    [provider]="model.provider"
+                    [name]="model.name"
+                    [type]="model.type"
+                    [releaseDate]="model.releasedAt"
+                    [context]="model.contextWindow"
+                    [inputPrice]="model.inputPrice"
+                    [outputPrice]="model.outputPrice"
+                />
+            }
 
-            <app-model-column
-                class="flex-1 min-w-55"
-                slot="02"
-                provider="Google"
-                name="Gemini 1.5 Pro"
-                type="Multimodal · Long Contexte"
-                releaseDate="14 mai 2024"
-                context="2M tokens"
-                inputPrice="$3.50"
-                outputPrice="$10.50"
-                mmlu="85.9%"
-                bestContext
-                bestOutput
-            />
-
-            <div class="flex-1 min-w-55 border-l-[1.5px] border-(--border-color) bg-(--bg-paper)">
-                <div class="h-40 flex flex-col justify-center p-4">
-                    <div class="border-[1.5px] border-dashed border-(--border-color) bg-(--bg-card) p-4 text-center">
-                        <div class="inline-block font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-(--bg-paper) text-(--ink-muted) border border-(--border-color) mb-2">
-                            SLOT 03 · EMPLACEMENT LIBRE
-                        </div>
-                        <div class="mt-1">
-                            <button type="button" class="swiss-btn px-3 py-1.5 font-mono text-[11px] font-bold uppercase bg-(--cobalt) text-white cursor-pointer">
-                                + Ajouter un modèle
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-                <div class="h-14 flex items-center justify-center border-t-[1.5px] border-(--border-color) font-mono text-(--ink-muted)">—</div>
-            </div>
+            @for (slot of emptySlots; track slot) {
+                <app-model-column-empty class="flex-1 min-w-55" [slot]="slot" />
+            }
         </div>
     </div>
 </section>

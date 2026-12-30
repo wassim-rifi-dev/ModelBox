@@ -7,17 +7,16 @@ import { booleanAttribute, Component, input } from '@angular/core';
   templateUrl: './model-column.html',
 })
 export class ModelColumn {
-  readonly slot = input.required<string>();
-  readonly provider = input.required<string>();
-  readonly name = input.required<string>();
-  readonly type = input.required<string>();
-  readonly releaseDate = input.required<string>();
-  readonly context = input.required<string>();
-  readonly inputPrice = input.required<string>();
-  readonly outputPrice = input.required<string>();
-  readonly mmlu = input.required<string>();
+  slot = input.required<number>();
+  provider = input.required<string>();
+  name = input.required<string>();
+  type = input.required<string>();
+  releaseDate = input.required<string>();
+  context = input.required<number>();
+  inputPrice = input.required<number>();
+  outputPrice = input.required<number>();
 
-  readonly bestContext = input(false, { transform: booleanAttribute });
-  readonly bestInput = input(false, { transform: booleanAttribute });
-  readonly bestOutput = input(false, { transform: booleanAttribute });
+  bestContext = input(false, { transform: booleanAttribute });
+  bestInput = input(false, { transform: booleanAttribute });
+  bestOutput = input(false, { transform: booleanAttribute });
 }
