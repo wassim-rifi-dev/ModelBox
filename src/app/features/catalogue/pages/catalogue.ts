@@ -16,7 +16,7 @@ export class Catalogue {
   private dataService = inject(DataService);
 
   models = toSignal(this.modelService.getModels(), { initialValue: [] as Model[] });
-  selectedModels = signal<Model[]>([]);
+  selectedModels = this.dataService.selectedModal;
 
   providers = computed(() => [...new Set(this.models().map(m => m.provider))]);
 
@@ -47,8 +47,6 @@ export class Catalogue {
       }
       return models.length >= 3 ? models : [...models, model];
     });
-
-    this.sendData();
   }
 
   isSelected(model: Model): boolean {
@@ -57,9 +55,5 @@ export class Catalogue {
 
   isComparisonFull(): boolean {
     return this.selectedModels().length >= 3;
-  }
-
-  sendData() {
-    this.dataService.selectedModal.set(this.selectedModels());
   }
 }

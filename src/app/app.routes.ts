@@ -13,6 +13,12 @@ export const routes: Routes = [
                 .then(m => m.Catalogue)
     },
     {
+        path: 'compare',
+        loadComponent: () => 
+            import('./features/compare/pages/compare')
+                .then(m => m.Compare)
+    },
+    {
         path: '**',
         redirectTo: 'catalogue'
     }
