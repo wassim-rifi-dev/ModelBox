@@ -14,6 +14,4 @@ export class Compare {
   private dataService = inject(DataService);
 
   selectedModels: Model[] = this.dataService.selectedModal();
-
-  emptySlots: number[] = [1, 2, 3].slice(this.selectedModels.length);
 }
