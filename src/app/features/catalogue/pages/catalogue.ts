@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ModelCard } from '../components/model-card/model-card';
 import { Model } from '../../../core/models/model.interface';
 import { ModelService } from '../../../core/services/model.service';
+import { DataService } from '../../../shared/data/data.service';
 
 @Component({
   imports: [ModelCard],
@@ -12,6 +13,7 @@ import { ModelService } from '../../../core/services/model.service';
 })
 export class Catalogue {
   private modelService = inject(ModelService);
+  private dataService = inject(DataService);
 
   models = toSignal(this.modelService.getModels(), { initialValue: [] as Model[] });
   selectedModels = signal<Model[]>([]);
@@ -45,6 +47,8 @@ export class Catalogue {
       }
       return models.length >= 3 ? models : [...models, model];
     });
+
+    this.sendData();
   }
 
   isSelected(model: Model): boolean {
@@ -53,5 +57,9 @@ export class Catalogue {
 
   isComparisonFull(): boolean {
     return this.selectedModels().length >= 3;
+  }
+
+  sendData() {
+    this.dataService.selectedModal.set(this.selectedModels());
   }
 }
