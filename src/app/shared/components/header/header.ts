@@ -1,6 +1,7 @@
-import { Component, EventEmitter, inject, Output } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { ThemeToggle } from '../../ui/theme-toggle/theme-toggle';
 import { ThemeService } from '../../../core/services/theme.service';
+import { DataService } from '../../data/data.service';
 
 export type HeaderRoute = 'catalogue' | 'compare' | '404';
 
@@ -12,10 +13,15 @@ export type HeaderRoute = 'catalogue' | 'compare' | '404';
 })
 export class Header {
   readonly themeService = inject(ThemeService);
+  private dataService = inject(DataService);
 
-  @Output() routeSelected = new EventEmitter<HeaderRoute>();
+  routeSelected = output<HeaderRoute>();
 
   selectRoute(route: HeaderRoute): void {
     this.routeSelected.emit(route);
   }
+
+  selectedModelNum = computed(
+    () => this.dataService.selectedModal().length
+  );
 }
