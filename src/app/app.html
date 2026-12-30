@@ -1,4 +1,4 @@
-<app-header />
+<app-header (routeSelected)="onRouteSelected($event)" />
 
 <main class="flex-1 w-full px-10 py-6 sm:py-8">
   <router-outlet />
