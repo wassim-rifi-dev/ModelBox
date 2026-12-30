@@ -35,6 +35,9 @@
                     class="flex-1 min-w-55"
                     [slot]="$index + 1"
                     [model]="model"
+                    [bestContext]="selectedModels().length > 1 && model.contextWindow === bestContext()"
+                    [bestInput]="selectedModels().length > 1 && model.inputPrice === bestInput()"
+                    [bestOutput]="selectedModels().length > 1 && model.outputPrice === bestOutput()"
                 />
             }
 
