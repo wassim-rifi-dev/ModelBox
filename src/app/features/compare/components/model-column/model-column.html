@@ -1,1 +1,25 @@
-<p>model-column works!</p>
+<div class="model-column">
+    <div class="column-header">
+        <div class="header-top">
+            <div class="slot-info">
+                <span class="slot-number">SLOT {{ slot() }}</span>
+                <span class="provider-badge">{{ provider() }}</span>
+            </div>
+            <button type="button" class="remove-btn">✕ Retirer</button>
+        </div>
+        <div class="model-name font-display">{{ name() }}</div>
+        <div class="model-status">
+            <span class="status-dot"></span>
+            Actif
+        </div>
+    </div>
+
+    <div class="cell cell-provider">{{ provider() }}</div>
+    <div class="cell cell-type">{{ type() }}</div>
+    <div class="cell cell-date">{{ releaseDate() }}</div>
+    <div class="cell cell-value" [class.cell-best-context]="bestContext()">{{ context() }}</div>
+    <div class="cell cell-value" [class.cell-best-price]="bestInput()">{{ inputPrice() }} /1M</div>
+    <div class="cell cell-value" [class.cell-best-price]="bestOutput()">{{ outputPrice() }} /1M</div>
+    <div class="cell cell-value">{{ mmlu() }}</div>
+    <div class="cell cell-status">Actif</div>
+</div>
