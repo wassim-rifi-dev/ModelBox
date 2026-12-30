@@ -1,1 +1,129 @@
-<p>compare works!</p>
+<section class="view-transition w-full">
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 pb-4 border-b-[1.5px] border-(--border-color)">
+        <div>
+            <div class="font-mono text-xs font-bold uppercase tracking-widest text-(--cobalt) mb-1">
+                Matrice // Côte à côte
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-(--ink)">Comparateur</h1>
+            <p class="font-mono text-xs text-(--ink-muted) mt-1">
+                2 / 3 SÉLECTIONNÉS
+            </p>
+        </div>
+
+        <button type="button" class="swiss-btn self-start sm:self-auto px-4 py-2 text-xs font-mono font-bold uppercase bg-(--bg-card) text-(--ink) cursor-pointer">
+            Tout vider
+        </button>
+    </div>
+
+    <div class="swiss-box overflow-x-auto">
+        <table class="w-full border-collapse">
+            <thead>
+                <tr>
+                    <th class="px-5 py-4 text-left text-xs font-mono font-bold uppercase bg-[#18181B] text-[#FFFDF9] min-w-50">
+                        Critère
+                    </th>
+                    <th class="p-5 text-left align-top border-l-[1.5px] border-(--border-color) min-w-55 bg-(--bg-card)">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-mono text-[10px] font-bold text-(--ink-muted)">SLOT 01</span>
+                                <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) text-(--ink) border border-(--border-color)">
+                                    Anthropic
+                                </span>
+                            </div>
+                            <button type="button" class="text-[11px] font-mono font-bold uppercase text-(--danger-text) hover:underline cursor-pointer">
+                                ✕ Retirer
+                            </button>
+                        </div>
+                        <div class="font-display text-lg font-bold text-(--ink)">Claude 3.5 Sonnet</div>
+                        <div class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-(--status-text)">
+                            <span class="w-2 h-2 bg-emerald-500 border border-(--border-color)"></span>
+                            Actif
+                        </div>
+                    </th>
+                    <th class="p-5 text-left align-top border-l-[1.5px] border-(--border-color) min-w-55 bg-(--bg-card)">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-mono text-[10px] font-bold text-(--ink-muted)">SLOT 02</span>
+                                <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) text-(--ink) border border-(--border-color)">
+                                    Google
+                                </span>
+                            </div>
+                            <button type="button" class="text-[11px] font-mono font-bold uppercase text-(--danger-text) hover:underline cursor-pointer">
+                                ✕ Retirer
+                            </button>
+                        </div>
+                        <div class="font-display text-lg font-bold text-(--ink)">Gemini 1.5 Pro</div>
+                        <div class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-(--status-text)">
+                            <span class="w-2 h-2 bg-emerald-500 border border-(--border-color)"></span>
+                            Actif
+                        </div>
+                    </th>
+                    <th class="p-4 align-middle border-l-[1.5px] border-(--border-color) min-w-55 bg-(--bg-paper)">
+                        <div class="border-[1.5px] border-dashed border-(--border-color) bg-(--bg-card) p-4 text-center">
+                            <div class="inline-block font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-(--bg-paper) text-(--ink-muted) border border-(--border-color) mb-2">
+                                SLOT 03 · EMPLACEMENT LIBRE
+                            </div>
+                            <div class="mt-1">
+                                <button type="button" class="swiss-btn px-3 py-1.5 font-mono text-[11px] font-bold uppercase bg-(--cobalt) text-white cursor-pointer">
+                                    + Ajouter un modèle
+                                </button>
+                            </div>
+                        </div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Fournisseur</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-semibold text-(--ink)">Anthropic</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-semibold text-(--ink)">Google</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Type &amp; Capacités</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm text-(--ink-muted)">Texte · Raisonnement &amp; Code</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm text-(--ink-muted)">Multimodal · Long Contexte</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Date de sortie</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono text-(--ink-muted)">20 juin 2024</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono text-(--ink-muted)">14 mai 2024</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Fenêtre de contexte</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold text-(--ink)">200K tokens</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold bg-(--cobalt) text-white">2M tokens</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Prix Entrée (/1M)</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold bg-(--lime) text-(--lime-ink)">$3.00 /1M</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold text-(--ink)">$3.50 /1M</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Prix Sortie (/1M)</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold text-(--ink)">$15.00 /1M</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold bg-(--lime) text-(--lime-ink)">$10.50 /1M</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Benchmark (MMLU)</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold text-(--ink)">88.7%</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-sm font-mono font-bold text-(--ink)">85.9%</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+                <tr class="border-t-[1.5px] border-(--border-color)">
+                    <td class="px-5 py-3.5 text-xs font-mono font-bold uppercase text-(--ink-muted) bg-(--bg-paper) whitespace-nowrap">Statut de l'API</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--status-text)">Actif</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-xs font-mono font-bold uppercase text-(--status-text)">Actif</td>
+                    <td class="px-5 py-3.5 border-l-[1.5px] border-(--border-color) text-center font-mono text-(--ink-muted) bg-(--bg-paper)">—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
