@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { ModelDetails } from './features/model/pages/model-details/model-details';
+import { NotFound } from './features/notFound/pages/not-found/not-found';
 
 export const routes: Routes = [
     {
@@ -24,7 +25,11 @@ export const routes: Routes = [
         component: ModelDetails
     },
     {
+        path: '404',
+        component: NotFound
+    },
+    {
         path: '**',
-        redirectTo: 'catalogue'
+        component: NotFound
     }
 ];
