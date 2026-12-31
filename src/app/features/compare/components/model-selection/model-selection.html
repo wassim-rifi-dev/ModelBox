@@ -22,6 +22,7 @@
         <div class="p-4 border-b-[1.5px] border-(--border-color) bg-(--bg-paper)">
             <input
                 type="text"
+                (input)="searchQuery.set($any($event.target).value)"
                 placeholder="Filtrer par nom ou fournisseur..."
                 aria-label="Filtrer par nom ou fournisseur"
                 class="w-full px-3 py-2 bg-(--bg-card) border-[1.5px] border-(--border-color) text-xs font-mono text-(--ink) placeholder-(--ink-muted) focus:outline-none focus:ring-2 focus:ring-(--cobalt)"
@@ -46,6 +47,12 @@
                     >
                         + Ajouter
                     </button>
+                </div>
+            } @empty {
+                <div class="p-6 text-center border-[1.5px] border-dashed border-(--border-color) bg-(--bg-paper)">
+                    <p class="font-mono text-xs font-bold text-(--ink-muted)">
+                        Aucun modèle disponible pour cette recherche.
+                    </p>
                 </div>
             }
         </div>
