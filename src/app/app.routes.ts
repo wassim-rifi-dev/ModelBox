@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { ModelDetails } from './features/model/pages/model-details/model-details';
 import { NotFound } from './features/notFound/pages/not-found/not-found';
+import { Compare } from './features/compare/pages/compare';
+import { Catalogue } from './features/catalogue/pages/catalogue';
 
 export const routes: Routes = [
     {
@@ -10,15 +12,11 @@ export const routes: Routes = [
     },
     {
         path: 'catalogue',
-        loadComponent: () =>
-            import('./features/catalogue/pages/catalogue')
-                .then(m => m.Catalogue)
+        component: Catalogue
     },
     {
         path: 'compare',
-        loadComponent: () => 
-            import('./features/compare/pages/compare')
-                .then(m => m.Compare)
+        component: Compare
     },
     {
         path: 'model/:id',
