@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { ModelDetails } from './features/model/pages/model-details/model-details';
 
 export const routes: Routes = [
     {
@@ -17,6 +18,10 @@ export const routes: Routes = [
         loadComponent: () => 
             import('./features/compare/pages/compare')
                 .then(m => m.Compare)
+    },
+    {
+        path: 'model/:id',
+        component: ModelDetails
     },
     {
         path: '**',

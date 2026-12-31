@@ -81,7 +81,7 @@
 
     <div class="flex justify-end shrink-0">
         <button
-            (click)="selectModel()"
+            (click)="selectModel(); $event.stopPropagation()"
             type="button"
             class="swiss-btn cursor-pointer h-9 min-w-31.25 px-3 text-xs font-mono font-bold uppercase whitespace-nowrap flex items-center justify-center"
             [class.bg-(--lime)]="isSelected()"

@@ -1,9 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-model-details',
   styleUrl: './model-details.css',
   templateUrl: './model-details.html',
 })
-export class ModelDetails {}
+export class ModelDetails {
+  private route = inject(ActivatedRoute);
+
+  id = this.route.snapshot.paramMap.get('id');
+}
