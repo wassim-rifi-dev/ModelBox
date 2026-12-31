@@ -51,9 +51,13 @@
                 }
 
                 @for (slot of [1, 2, 3].slice(selectedModels().length); track slot) {
-                    <app-model-column-empty class="flex-1 min-w-55" [slot]="slot" />
+                    <app-model-column-empty class="flex-1 min-w-55" [slot]="slot" (add)="selectionOpen.set(true)" />
                 }
             </div>
         </div>
     }
 </section>
+
+@if (selectionOpen()) {
+    <app-model-selection (closed)="selectionOpen.set(false)" />
+}

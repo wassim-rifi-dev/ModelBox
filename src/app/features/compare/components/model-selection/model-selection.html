@@ -1,1 +1,66 @@
-<p>model-selection works!</p>
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]" (click)="$event.target === $event.currentTarget && closed.emit()">
+    <div class="swiss-box w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="model-selection-title">
+        <div class="px-5 py-4 bg-[#18181B] text-[#FFFDF9] border-b-[1.5px] border-(--border-color) flex items-center justify-between gap-3">
+            <div>
+                <div class="font-mono text-[10px] font-bold uppercase text-[#A3E635]">
+                    Sélection rapide
+                </div>
+                <h2 id="model-selection-title" class="font-display text-lg font-bold tracking-tight">
+                    Choisir un modèle à comparer
+                </h2>
+            </div>
+            <button
+                type="button"
+                (click)="closed.emit()"
+                class="swiss-btn px-2.5 py-1 text-xs font-mono font-bold uppercase bg-(--bg-card) text-(--ink) cursor-pointer"
+                aria-label="Fermer"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div class="p-4 border-b-[1.5px] border-(--border-color) bg-(--bg-paper)">
+            <input
+                type="text"
+                placeholder="Filtrer par nom ou fournisseur..."
+                aria-label="Filtrer par nom ou fournisseur"
+                class="w-full px-3 py-2 bg-(--bg-card) border-[1.5px] border-(--border-color) text-xs font-mono text-(--ink) placeholder-(--ink-muted) focus:outline-none focus:ring-2 focus:ring-(--cobalt)"
+            />
+        </div>
+
+        <div class="p-4 overflow-y-auto flex flex-col gap-2.5">
+            <button type="button" class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="font-display text-sm font-bold text-(--ink) truncate">GPT-4o</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">OpenAI</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-(--ink-muted) mt-1">128K tokens · Entrée $5.00 · Sortie $15.00</div>
+                </div>
+                <span class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0">+ Ajouter</span>
+            </button>
+
+            <button type="button" class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="font-display text-sm font-bold text-(--ink) truncate">Mistral Large 2</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">Mistral AI</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-(--ink-muted) mt-1">128K tokens · Entrée $3.00 · Sortie $9.00</div>
+                </div>
+                <span class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0">+ Ajouter</span>
+            </button>
+
+            <button type="button" class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="font-display text-sm font-bold text-(--ink) truncate">Claude 3.5 Sonnet</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">Anthropic</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-(--ink-muted) mt-1">200K tokens · Entrée $3.00 · Sortie $15.00</div>
+                </div>
+                <span class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0">+ Ajouter</span>
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './model-selection.css',
   templateUrl: './model-selection.html',
 })
-export class ModelSelection {}
+export class ModelSelection {
+  closed = output();
+}
