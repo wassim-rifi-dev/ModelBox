@@ -8,6 +8,8 @@ import { Footer } from './shared/components/footer/footer';
   imports: [RouterOutlet, Header, Footer],
   selector: 'app-root',
   templateUrl: './app.html',
+  // le footer reste en bas même quand la page est courte
+  host: { class: 'flex min-h-screen flex-col' },
 })
 export class App {
   protected readonly title = signal('ModelBox');
