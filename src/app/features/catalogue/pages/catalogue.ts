@@ -4,9 +4,10 @@ import { Model } from '../../../core/models/model.interface';
 import { injectModelsApi } from '../../../core/services/models-api';
 import { ApiErrorBanner } from '../../../shared/components/api-error-banner/api-error-banner';
 import { DataService } from '../../../shared/data/data.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ModelCard, ApiErrorBanner],
+  imports: [ModelCard, ApiErrorBanner, RouterLink],
   selector: 'app-catalogue',
   styleUrl: './catalogue.css',
   templateUrl: './catalogue.html',

@@ -16,7 +16,11 @@
                 {{ filteredModels().length }} MODÈLES
             </span>
 
-            <button type="button"class="swiss-btn cursor-pointer px-4 py-1.5 text-xs font-mono font-bold uppercase bg-(--cobalt) text-white">
+            <button 
+                routerLink="/compare"
+                type="button" 
+                class="swiss-btn cursor-pointer px-4 py-1.5 text-xs font-mono font-bold uppercase bg-(--cobalt) text-white"
+            >
                 Comparer({{ selectedModels().length }}/3)
             </button>
         </div>
