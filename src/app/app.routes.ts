@@ -25,6 +25,10 @@ export const routes: Routes = [
         component: ModelDetails
     },
     {
+        path: '404',
+        component: NotFound
+    },
+    {
         path: '**',
         component: NotFound
     }
