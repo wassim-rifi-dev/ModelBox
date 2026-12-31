@@ -9,7 +9,7 @@ import { Model } from '../../../../core/models/model.interface';
   templateUrl: './model-column.html',
 })
 export class ModelColumn {
-  private dataService = inject(DataService);
+  protected dataService = inject(DataService);
 
   model = input.required<Model>()
 

@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+.swiss-box {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--shadow-color);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+}
+
+.swiss-btn {
+  border: 1.5px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.swiss-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--shadow-color);
+}
+
+.swiss-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--shadow-color);
+}
+
+.view-transition {
+  animation: swissEnter 0.16s ease-out;
+}
+
+@keyframes swissEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
