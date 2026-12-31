@@ -5,6 +5,7 @@
     [class.ring-(--cobalt)]="isSelected()"
     [class.border-(--cobalt)]="isSelected()"
     [class.z-0]="!isSelected()"
+    [routerLink]="['/model', model().id]"
 >
     <div class="flex items-start sm:items-center gap-3.5 lg:w-[34%] min-w-0">
         <div class="flex flex-col items-center gap-1.5 shrink-0">
