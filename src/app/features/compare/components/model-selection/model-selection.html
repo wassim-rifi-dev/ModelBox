@@ -1,0 +1,60 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]" (click)="$event.target === $event.currentTarget && closed.emit()">
+    <div class="swiss-box w-full max-w-lg max-h-[82vh] flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="model-selection-title">
+        <div class="px-5 py-4 bg-[#18181B] text-[#FFFDF9] border-b-[1.5px] border-(--border-color) flex items-center justify-between gap-3">
+            <div>
+                <div class="font-mono text-[10px] font-bold uppercase text-[#A3E635]">
+                    Sélection rapide
+                </div>
+                <h2 id="model-selection-title" class="font-display text-lg font-bold tracking-tight">
+                    Choisir un modèle à comparer
+                </h2>
+            </div>
+            <button
+                type="button"
+                (click)="closed.emit()"
+                class="swiss-btn px-2.5 py-1 text-xs font-mono font-bold uppercase bg-(--bg-card) text-(--ink) cursor-pointer"
+                aria-label="Fermer"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div class="p-4 border-b-[1.5px] border-(--border-color) bg-(--bg-paper)">
+            <input
+                type="text"
+                (input)="searchQuery.set($any($event.target).value)"
+                placeholder="Filtrer par nom ou fournisseur..."
+                aria-label="Filtrer par nom ou fournisseur"
+                class="w-full px-3 py-2 bg-(--bg-card) border-[1.5px] border-(--border-color) text-xs font-mono text-(--ink) placeholder-(--ink-muted) focus:outline-none focus:ring-2 focus:ring-(--cobalt)"
+            />
+        </div>
+
+        <div class="p-4 overflow-y-auto flex flex-col gap-2.5">
+
+            @for (model of unselectedModel(); track model.id) {
+                <div class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display text-sm font-bold text-(--ink) truncate">{{ model.name }}</span>
+                            <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">{{ model.provider }}</span>
+                        </div>
+                        <div class="font-mono text-[11px] text-(--ink-muted) mt-1">{{ model.contextWindow }} tokens · Entrée ${{ model.inputPrice | number:'1.2-2' }} · Sortie ${{ model.outputPrice | number:'1.2-2' }}</div>
+                    </div>
+                    <button 
+                        (click)="addToSelectedModel(model)"
+                        type="button" 
+                        class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0"
+                    >
+                        + Ajouter
+                    </button>
+                </div>
+            } @empty {
+                <div class="p-6 text-center border-[1.5px] border-dashed border-(--border-color) bg-(--bg-paper)">
+                    <p class="font-mono text-xs font-bold text-(--ink-muted)">
+                        Aucun modèle disponible pour cette recherche.
+                    </p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
