@@ -19,6 +19,6 @@ export class Compare {
   bestOutput = computed(() => Math.min(...this.selectedModels().map(m => m.outputPrice)));
 
   emptySelectedModel() {
-    this.dataService.selectedModal.set([]);
+    this.dataService.clearSelectedModal();
   }
 }
