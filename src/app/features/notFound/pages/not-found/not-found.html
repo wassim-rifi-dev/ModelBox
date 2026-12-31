@@ -1,1 +1,68 @@
-<p>not-found works!</p>
+<section class="view-transition py-10 sm:py-16 w-full max-w-4xl mx-auto">
+    <div class="swiss-box overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Poster Column -->
+        <div
+            class="md:col-span-5 bg-(--cobalt) text-white p-8 sm:p-10 flex flex-col justify-between border-b-[1.5px] md:border-b-0 md:border-r-[1.5px] border-(--border-color)">
+            <div class="flex items-center justify-between gap-2">
+                <span
+                    class="px-2.5 py-1 bg-(--lime) text-(--lime-ink) border border-[#18181B] font-mono text-[11px] font-bold uppercase">
+                    Erreur HTTP
+                </span>
+                <span class="font-mono text-[11px] font-bold text-white/80">
+                    SYS // 404
+                </span>
+            </div>
+
+            <div class="my-8 sm:my-12">
+                <div class="font-display font-bold text-7xl sm:text-8xl leading-none tracking-tighter select-none">
+                    404
+                </div>
+                <div class="mt-3 h-1.5 w-20 bg-(--lime) border border-[#18181B]"></div>
+            </div>
+
+            <div class="font-mono text-[11px] text-white/85 border-t border-white/25 pt-4">
+                ROUTE_NOT_FOUND · MODELBOX ROUTER
+            </div>
+        </div>
+
+        <!-- Right Content & Diagnostics Column -->
+        <div class="md:col-span-7 bg-(--bg-card) p-8 sm:p-10 flex flex-col justify-between gap-8">
+            <div>
+                <div class="font-mono text-xs font-bold uppercase tracking-widest text-(--cobalt) mb-2">
+                    Index // Navigation
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-(--ink) tracking-tight mb-3">
+                    Page introuvable
+                </h1>
+                <p class="text-sm sm:text-base text-(--ink-muted) leading-relaxed">
+                    L’adresse demandée ne correspond à aucune vue ou fiche de modèle active dans ModelBox. Vérifiez
+                    l’URL ou revenez à une page valide.
+                </p>
+            </div>
+
+            <!-- Diagnostic Box -->
+            <div class="border-[1.5px] border-(--border-color) bg-(--bg-paper) p-4 font-mono text-xs space-y-2">
+                <div class="flex items-center justify-between gap-2 border-b border-(--border-color) pb-2">
+                    <span class="text-(--ink-muted) uppercase">Statut</span>
+                    <span class="font-bold text-(--danger-text)">404 NOT_FOUND</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-(--ink-muted) uppercase">Suggestions</span>
+                    <span class="font-bold text-(--ink)">/catalogue · /compare</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3">
+                <a routerLink="/catalogue"
+                    class="swiss-btn px-5 py-2.5 text-xs font-mono font-bold uppercase bg-(--cobalt) text-white cursor-pointer">
+                    ← Retour au catalogue
+                </a>
+                <a routerLink="/compare"
+                    class="swiss-btn px-5 py-2.5 text-xs font-mono font-bold uppercase bg-(--bg-card) text-(--ink) cursor-pointer">
+                    Ouvrir le comparateur ({{ selectedCount() }}/3)
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
