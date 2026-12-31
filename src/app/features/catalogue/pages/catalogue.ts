@@ -13,7 +13,7 @@ import { DataService } from '../../../shared/data/data.service';
 })
 export class Catalogue {
   private modelService = inject(ModelService);
-  private dataService = inject(DataService);
+  protected dataService = inject(DataService);
 
   models = toSignal(this.modelService.getModels(), { initialValue: [] as Model[] });
   selectedModels = this.dataService.selectedModal;
@@ -39,21 +39,4 @@ export class Catalogue {
       return matchesSearch && matchesProvider && matchesType;
     });
   });
-
-  toggleComparison(model: Model): void {
-    this.selectedModels.update(models => {
-      if (models.some(m => m.name === model.name)) {
-        return models.filter(m => m.name !== model.name);
-      }
-      return models.length >= 3 ? models : [...models, model];
-    });
-  }
-
-  isSelected(model: Model): boolean {
-    return this.selectedModels().some(m => m.name === model.name);
-  }
-
-  isComparisonFull(): boolean {
-    return this.selectedModels().length >= 3;
-  }
 }

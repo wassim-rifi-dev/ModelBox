@@ -80,10 +80,6 @@
               <dd class="font-mono font-bold text-(--ink)">{{ model.contextWindow | number }} tokens</dd>
             </div>
             <div class="px-6 py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-1 hover:bg-(--bg-paper) transition-colors">
-              <dt class="font-mono text-xs uppercase text-(--ink-muted)">Ratio Entrée / Sortie</dt>
-              <dd class="font-mono font-bold text-(--ink)">{{ ratio() }}</dd>
-            </div>
-            <div class="px-6 py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-1 hover:bg-(--bg-paper) transition-colors">
               <dt class="font-mono text-xs uppercase text-(--ink-muted)">Poids ouverts</dt>
               <dd class="font-semibold text-(--ink)">{{ model.openWeights ? 'Oui' : 'Non' }}</dd>
             </div>
@@ -96,7 +92,6 @@
           <div>
             <div class="font-mono text-[11px] uppercase font-bold text-(--ink-muted) mb-1">Fenêtre de contexte</div>
             <div class="font-mono text-3xl font-bold text-(--ink)">{{ model.contextWindow | number }} tokens</div>
-            <div class="font-mono text-xs text-(--ink-muted) mt-1">~{{ words() | number }} mots</div>
           </div>
           <span class="px-2.5 py-1 font-mono text-xs font-bold bg-(--bg-paper) border-[1.5px] border-(--border-color) text-(--cobalt)">
             CTX

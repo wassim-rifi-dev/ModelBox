@@ -22,35 +22,19 @@ export class ModelDetails {
     this.modelService.getModelById(Number(this.id))
   );
 
-  isSelected = computed(() =>
-    this.dataService.selectedModal().some(m => m.id === this.model()?.id)
-  );
-
-  isDisabled = computed(() =>
-    !this.isSelected() && this.dataService.selectedModal().length >= 3
-  );
-
-  ratio = computed(() => {
+  isSelected = computed(() => {
     const model = this.model();
-    if (!model?.inputPrice) {
-      return '—';
-    }
-    const ratio = model.outputPrice / model.inputPrice;
-    return `1:${Number.isInteger(ratio) ? ratio : ratio.toFixed(1)}`;
+    return !!model && this.dataService.isSelected(model);
   });
 
-  // Estimation : 1 token ≈ 0,75 mot
-  words = computed(() => Math.round((this.model()?.contextWindow ?? 0) * 0.75));
+  isDisabled = computed(() =>
+    !this.isSelected() && this.dataService.isComparisonFull()
+  );
 
   toggleComparison(): void {
     const model = this.model();
-    if (!model || this.isDisabled()) {
-      return;
+    if (model) {
+      this.dataService.toggleComparison(model);
     }
-    this.dataService.selectedModal.update(models =>
-      this.isSelected()
-        ? models.filter(m => m.id !== model.id)
-        : [...models, model]
-    );
   }
 }
