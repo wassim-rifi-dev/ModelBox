@@ -8,7 +8,6 @@ const MAX_SELECTED = 3;
     providedIn: 'root'
 })
 export class DataService {
-    // Panne simulée par le bouton "API: OK / ERR" du header
     apiError = signal(false);
 
     selectedModal = signal<Model[]>(
