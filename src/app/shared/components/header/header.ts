@@ -16,10 +16,16 @@ export class Header {
   readonly themeService = inject(ThemeService);
   private dataService = inject(DataService);
 
+  apiError = this.dataService.apiError;
+
   routeSelected = output<HeaderRoute>();
 
   selectRoute(route: HeaderRoute): void {
     this.routeSelected.emit(route);
+  }
+
+  toggleApiError(): void {
+    this.apiError.update(value => !value);
   }
 
   selectedModelNum = computed(

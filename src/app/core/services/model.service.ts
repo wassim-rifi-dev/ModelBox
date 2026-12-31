@@ -7,7 +7,7 @@ import { Model } from '../models/model.interface';
     providedIn: 'root'
 })
 export class ModelService {
-    private readonly apiUrl = 'http://localhost:3000/models';
+    readonly apiUrl = 'http://localhost:3000/models';
     private http = inject(HttpClient)
 
     getModels(): Observable<Model[]> {
