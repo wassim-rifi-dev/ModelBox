@@ -29,38 +29,19 @@
         </div>
 
         <div class="p-4 overflow-y-auto flex flex-col gap-2.5">
-            <button type="button" class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <span class="font-display text-sm font-bold text-(--ink) truncate">GPT-4o</span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">OpenAI</span>
-                    </div>
-                    <div class="font-mono text-[11px] text-(--ink-muted) mt-1">128K tokens · Entrée $5.00 · Sortie $15.00</div>
-                </div>
-                <span class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0">+ Ajouter</span>
-            </button>
 
-            <button type="button" class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <span class="font-display text-sm font-bold text-(--ink) truncate">Mistral Large 2</span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">Mistral AI</span>
+            @for (model of unselectedModel(); track model.id) {
+                <button type="button" class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display text-sm font-bold text-(--ink) truncate">{{ model.name }}</span>
+                            <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">{{ model.provider }}</span>
+                        </div>
+                        <div class="font-mono text-[11px] text-(--ink-muted) mt-1">{{ model.contextWindow }} tokens · Entrée ${{ model.inputPrice | number:'1.2-2' }} · Sortie ${{ model.outputPrice | number:'1.2-2' }}</div>
                     </div>
-                    <div class="font-mono text-[11px] text-(--ink-muted) mt-1">128K tokens · Entrée $3.00 · Sortie $9.00</div>
-                </div>
-                <span class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0">+ Ajouter</span>
-            </button>
-
-            <button type="button" class="swiss-box-sm p-3.5 text-left flex items-center justify-between gap-3 hover:border-(--cobalt)! hover:bg-(--bg-paper)! transition cursor-pointer">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <span class="font-display text-sm font-bold text-(--ink) truncate">Claude 3.5 Sonnet</span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-(--bg-paper) border border-(--border-color) text-(--ink) shrink-0">Anthropic</span>
-                    </div>
-                    <div class="font-mono text-[11px] text-(--ink-muted) mt-1">200K tokens · Entrée $3.00 · Sortie $15.00</div>
-                </div>
-                <span class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0">+ Ajouter</span>
-            </button>
+                    <span class="swiss-btn px-2.5 py-1 text-[10px] font-mono font-bold uppercase bg-(--cobalt) text-white shrink-0">+ Ajouter</span>
+                </button>
+            }
         </div>
     </div>
 </div>
