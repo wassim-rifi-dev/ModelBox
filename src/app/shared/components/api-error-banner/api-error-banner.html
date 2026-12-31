@@ -1,0 +1,16 @@
+<div role="alert" class="mb-6 swiss-box p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: var(--error-bg); border-color: var(--error-border);">
+    <div>
+        <div class="font-mono text-xs font-bold uppercase" style="color: var(--error-ink);">Erreur API · HTTP {{ status() }}</div>
+        <p class="text-sm mt-0.5" style="color: var(--error-text);">
+            Impossible de joindre <code class="font-mono px-1 border" style="background-color: var(--error-code-bg); border-color: var(--error-code-border);">{{ url() }}</code>. L’interface reste active.
+        </p>
+    </div>
+    <button
+        type="button"
+        (click)="restore.emit()"
+        class="swiss-btn px-3 py-1.5 text-xs font-mono font-bold uppercase cursor-pointer shrink-0"
+        style="background-color: var(--error-btn-bg); color: var(--error-ink);"
+    >
+        Rétablir API
+    </button>
+</div>

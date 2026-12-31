@@ -1,21 +1,23 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { ModelCard } from '../components/model-card/model-card';
 import { Model } from '../../../core/models/model.interface';
-import { ModelService } from '../../../core/services/model.service';
+import { injectModelsApi } from '../../../core/services/models-api';
+import { ApiErrorBanner } from '../../../shared/components/api-error-banner/api-error-banner';
 import { DataService } from '../../../shared/data/data.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ModelCard],
+  imports: [ModelCard, ApiErrorBanner, RouterLink],
   selector: 'app-catalogue',
   styleUrl: './catalogue.css',
   templateUrl: './catalogue.html',
 })
 export class Catalogue {
-  private modelService = inject(ModelService);
   protected dataService = inject(DataService);
 
-  models = toSignal(this.modelService.getModels(), { initialValue: [] as Model[] });
+  protected api = injectModelsApi();
+  models = this.api.models;
+
   selectedModels = this.dataService.selectedModal;
 
   providers = computed(() => [...new Set(this.models().map(m => m.provider))]);

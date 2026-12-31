@@ -16,11 +16,19 @@
                 {{ filteredModels().length }} MODÈLES
             </span>
 
-            <button type="button"class="swiss-btn cursor-pointer px-4 py-1.5 text-xs font-mono font-bold uppercase bg-(--cobalt) text-white">
+            <button 
+                routerLink="/compare"
+                type="button" 
+                class="swiss-btn cursor-pointer px-4 py-1.5 text-xs font-mono font-bold uppercase bg-(--cobalt) text-white"
+            >
                 Comparer({{ selectedModels().length }}/3)
             </button>
         </div>
     </div>
+
+    @if (api.hasError()) {
+        <app-api-error-banner [status]="api.errorStatus()" [url]="api.url" (restore)="api.restore()" />
+    }
 
     <div class="swiss-box p-3.5 mb-7 flex flex-col lg:flex-row lg:items-center gap-3">
         <input 
@@ -95,24 +103,28 @@
 
     <div class="flex flex-col">
 
-        @for (model of filteredModels(); track model.name) {
-            <app-model-card 
-                (modelSelected)="dataService.toggleComparison($event)"
-                [model]="model"
-                [isSelected]="dataService.isSelected(model)"
-                [comparisonFull]="dataService.isComparisonFull()"
-                [index]="$index + 1"
-            />
-        } @empty {
-            <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
-                <h3 class="text-xl font-bold mb-2">
-                    No models found
-                </h3>
+        @if (!api.hasError()) {
+            @for (model of filteredModels(); track model.name) {
+                <app-model-card 
+                    (modelSelected)="dataService.toggleComparison($event)"
+                    [model]="model"
+                    [isSelected]="dataService.isSelected(model)"
+                    [comparisonFull]="dataService.isComparisonFull()"
+                    [index]="$index + 1"
+                />
+            } @empty {
+                @if (!api.isLoading()) {
+                    <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+                        <h3 class="text-xl font-bold mb-2">
+                            No models found
+                        </h3>
 
-                <p class="text-sm text-gray-500">
-                    Try searching with another name or provider.
-                </p>
-            </div>
+                        <p class="text-sm text-gray-500">
+                            Try searching with another name or provider.
+                        </p>
+                    </div>
+                }
+            }
         }
 
     </div>

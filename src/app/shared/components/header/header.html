@@ -51,13 +51,16 @@
                 id="toggle-error-btn" 
                 type="button" 
                 role="switch" 
-                aria-checked="false"
-                class="swiss-btn flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-semibold bg-(--bg-card) text-(--ink) cursor-pointer"
+                [attr.aria-checked]="apiError()"
+                (click)="toggleApiError()"
+                class="swiss-btn flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-semibold cursor-pointer"
+                [class]="apiError() ? 'bg-red-600 text-white' : 'bg-(--bg-card) text-(--ink)'"
                 title="Simuler une panne de l'API json-server">
 
                 <span id="error-toggle-dot"
-                    class="w-2.5 h-2.5 bg-emerald-600 border border-(--border-color)"></span>
-                <span id="error-toggle-label">API: OK</span>
+                    class="w-2.5 h-2.5 border"
+                    [class]="apiError() ? 'bg-red-500 border-white' : 'bg-emerald-600 border-(--border-color)'"></span>
+                <span id="error-toggle-label">{{ apiError() ? 'API: ERR' : 'API: OK' }}</span>
 
             </button>
 
